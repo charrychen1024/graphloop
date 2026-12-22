@@ -1,0 +1,79 @@
+{
+  "schema": "graphloop/team/v1",
+  "name": "潮池",
+  "description": "一个协调者、一个方案者、一个只读审查者、一个唯一闸门、一个唯一实施者组成的 Graph Loop。",
+  "roles": {
+    "coordinator": {
+      "name": "管水母",
+      "mission": "只做路由、记账、升级，不生产方案、代码或审查意见。",
+      "agent": "opencode",
+      "effort": null,
+      "model": null,
+      "spec": "graphloop/roles/coordinator.md",
+      "write_allow": [],
+      "code_writer": false,
+      "output_prefixes": []
+    },
+    "planner": {
+      "name": "新喀鸦",
+      "mission": "只写方案，不写代码；每条验收都要能被命令证明。",
+      "agent": "opencode",
+      "effort": null,
+      "model": null,
+      "spec": "graphloop/roles/planner.md",
+      "write_allow": [
+        "artifacts/"
+      ],
+      "code_writer": false,
+      "output_prefixes": [
+        "plan-"
+      ]
+    },
+    "auditor": {
+      "name": "指猴",
+      "mission": "只读审查；每条发现必须指到方案条目号、file:line 或可复跑命令。",
+      "agent": "opencode",
+      "effort": null,
+      "model": null,
+      "spec": "graphloop/roles/auditor.md",
+      "write_allow": [
+        "artifacts/"
+      ],
+      "code_writer": false,
+      "output_prefixes": [
+        "findings-",
+        "verdict-check-"
+      ]
+    },
+    "gatekeeper": {
+      "name": "鲸头鹳",
+      "mission": "唯一闸门；只依据证据签批、打回或升级。",
+      "agent": "opencode",
+      "effort": null,
+      "model": null,
+      "spec": "graphloop/roles/gatekeeper.md",
+      "write_allow": [
+        "artifacts/"
+      ],
+      "code_writer": false,
+      "output_prefixes": [
+        "verdict-"
+      ]
+    },
+    "builder": {
+      "name": "园丁鸟",
+      "mission": "唯一改代码的角色；每轮交付可定位快照和真实测试输出。",
+      "agent": "opencode",
+      "effort": null,
+      "model": null,
+      "spec": "graphloop/roles/builder.md",
+      "write_allow": [
+        "artifacts/"
+      ],
+      "code_writer": true,
+      "output_prefixes": [
+        "impl-"
+      ]
+    }
+  }
+}

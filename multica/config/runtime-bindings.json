@@ -1,0 +1,48 @@
+{
+  "source_runtimes": [
+    {
+      "id": "9659599a-552c-4d42-9493-72035e8a516d",
+      "provider": "codex",
+      "runtime_mode": "local",
+      "profile_id": null,
+      "max_concurrent_tasks": null
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "b27e75ea-6c53-4a92-be2b-3c106d480d7b",
+      "name": "管水母",
+      "runtime_id": "9659599a-552c-4d42-9493-72035e8a516d",
+      "runtime_mode": "local",
+      "runtime_bound": true
+    },
+    {
+      "agent_id": "214fd222-9237-4cc8-836a-c675293d20e0",
+      "name": "新喀鸦",
+      "runtime_id": "9659599a-552c-4d42-9493-72035e8a516d",
+      "runtime_mode": "local",
+      "runtime_bound": true
+    },
+    {
+      "agent_id": "325fc6c3-b3fb-4162-99da-54598de8c55a",
+      "name": "指猴",
+      "runtime_id": "9659599a-552c-4d42-9493-72035e8a516d",
+      "runtime_mode": "local",
+      "runtime_bound": true
+    },
+    {
+      "agent_id": "c8e8eb52-258f-4742-97d9-a52618559d02",
+      "name": "鲸头鹳",
+      "runtime_id": "9659599a-552c-4d42-9493-72035e8a516d",
+      "runtime_mode": "local",
+      "runtime_bound": true
+    },
+    {
+      "agent_id": "6e89d3c1-1a54-40b1-831a-e3f005bd123c",
+      "name": "园丁鸟",
+      "runtime_id": "9659599a-552c-4d42-9493-72035e8a516d",
+      "runtime_mode": "local",
+      "runtime_bound": true
+    }
+  ]
+}

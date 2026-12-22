@@ -1,0 +1,23 @@
+{
+  "config": {},
+  "created_at": "2026-12-12T08:37:12Z",
+  "created_by": "a610f9ce-b8eb-4629-964e-7fdf49a7fe3a",
+  "description": "新喀鸦的潮池 Graph Loop 协议卡，可验证方案与修订",
+  "id": "b91c82d8-f99b-45eb-b167-8f20fc5b94fe",
+  "name": "gl-planner",
+  "revision": 3,
+  "updated_at": "2026-12-12T09:07:07Z",
+  "visibility": "workspace",
+  "visible_to": [],
+  "workspace_id": "e21806fd-a3ef-47e6-baf4-6db3db1db2f8",
+  "content_file": "squad/skills/gl-planner/SKILL.md",
+  "files": [
+    {
+      "created_at": "2026-12-12T09:07:07Z",
+      "id": "563e1ed8-2e69-449a-b4a4-f6fda327ecc4",
+      "path": "protocol.md",
+      "skill_id": "b91c82d8-f99b-45eb-b167-8f20fc5b94fe",
+      "updated_at": "2026-12-12T09:07:07Z"
+    }
+  ]
+}

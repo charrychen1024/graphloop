@@ -1,0 +1,41 @@
+{
+  "id": "snap-v1",
+  "created_at": "2026-12-14T23:12:16+08:00",
+  "plan": "artifacts/gl_20261214T225723_077378/plan-v1.md",
+  "base_created_at": "2026-12-14T22:57:23+08:00",
+  "changed": [],
+  "added": [
+    "demos/color-contrast-page/README.md",
+    "demos/color-contrast-page/contrast.js",
+    "demos/color-contrast-page/index.html",
+    "demos/color-contrast-page/tests/browser.test.cjs",
+    "demos/color-contrast-page/tests/contrast.test.cjs"
+  ],
+  "deleted": [],
+  "files": {
+    "demos/color-contrast-page/README.md": {
+      "sha256": "ef28ac5c1b4ff43def7255b51b37db6f55fcea16780d10a13de5de1d5fa12e85",
+      "size": 2827
+    },
+    "demos/color-contrast-page/contrast.js": {
+      "sha256": "76963ee6566838161be19dcee18098d2c67ceacb8c9f5218e508997e63ac2456",
+      "size": 2258
+    },
+    "demos/color-contrast-page/index.html": {
+      "sha256": "6d715939029fe8d1b32dcecc6a835c65c4aafdffc1d7280c846477e3484eddce",
+      "size": 5165
+    },
+    "demos/color-contrast-page/tests/browser.test.cjs": {
+      "sha256": "b9b4286d022c4985798c94e2fd09e16de7076c945ec829aa5ec226f263ed45dc",
+      "size": 10088
+    },
+    "demos/color-contrast-page/tests/contrast.test.cjs": {
+      "sha256": "4759305f151a5ff7deaa5ceaf62e0de49f82de439e46215592ab5e8c37eac55c",
+      "size": 5971
+    }
+  },
+  "allowed": [
+    "demos/color-contrast-page/"
+  ],
+  "violations": []
+}

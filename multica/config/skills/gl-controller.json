@@ -1,0 +1,37 @@
+{
+  "config": {},
+  "created_at": "2026-12-12T08:37:10Z",
+  "created_by": "a610f9ce-b8eb-4629-964e-7fdf49a7fe3a",
+  "description": "管水母的潮池 Graph Loop 协调协议，包含 Multica 工单状态、机器校验和有界路由。",
+  "id": "31d9dc3e-45d8-42f4-91f9-11acdf08985d",
+  "name": "gl-controller",
+  "revision": 8,
+  "updated_at": "2026-12-12T09:07:06Z",
+  "visibility": "workspace",
+  "visible_to": [],
+  "workspace_id": "e21806fd-a3ef-47e6-baf4-6db3db1db2f8",
+  "content_file": "squad/skills/gl-controller/SKILL.md",
+  "files": [
+    {
+      "created_at": "2026-12-12T09:07:06Z",
+      "id": "8952e09f-af11-45d9-9b63-a3cc06229e91",
+      "path": "graph_loop.py",
+      "skill_id": "31d9dc3e-45d8-42f4-91f9-11acdf08985d",
+      "updated_at": "2026-12-12T09:07:06Z"
+    },
+    {
+      "created_at": "2026-12-12T09:07:06Z",
+      "id": "13024fd0-43c8-42e2-bb79-efea4b2a7608",
+      "path": "protocol.md",
+      "skill_id": "31d9dc3e-45d8-42f4-91f9-11acdf08985d",
+      "updated_at": "2026-12-12T09:07:06Z"
+    },
+    {
+      "created_at": "2026-12-12T09:07:06Z",
+      "id": "248859cc-ca28-4268-aa67-79565d0a6065",
+      "path": "routes.json",
+      "skill_id": "31d9dc3e-45d8-42f4-91f9-11acdf08985d",
+      "updated_at": "2026-12-12T09:07:06Z"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "archived_at": null,
+  "archived_by": null,
+  "avatar_url": "https://api.multica.ai/api/avatars/VvJO2JCzUAtpvxygiG0tusFMxpse4mVIikt9ojM26Pw/workspaces/e21806fd-a3ef-47e6-baf4-6db3db1db2f8/01a2696e-7e01-73a8-9730-6d992662e04c.png",
+  "created_at": "2026-12-12T08:34:50Z",
+  "creator_id": "a610f9ce-b8eb-4629-964e-7fdf49a7fe3a",
+  "description": "Graph Loop 研发闭环。管水母统一调度，新喀鸦出方案，指猴独立审查，鲸头鹳守两道闸门，园丁鸟唯一实施。",
+  "handoff_mode": "leader",
+  "id": "281a1752-25a7-4ab6-8280-7cd1f70250d7",
+  "instructions": "潮池 Graph Loop。管水母是唯一调度者和状态写者，按 gl-controller 脚本检查和路由，一次只派一人。新喀鸦按任务组织方案，自定正文的章节数、标题和顺序，提供可验证验收和必跑测试，指猴独立只读审查并核对裁决，鲸头鹳独立守方案与结果两道闸门，园丁鸟是唯一实施者。工单作为事件和证据账本，所有角色用 [GL] 原评论线程回报，成员回报自动归管水母。严格执行 2/2/3/2 上限。必跑测试任何失败、未跑或缺证据都不能放行。分歧与阻塞保留证据，需用户决定时交管水母转达。将任务指派给潮池即可点火；管水母聊天也可受理并创建工单。",
+  "leader_id": "b27e75ea-6c53-4a92-be2b-3c106d480d7b",
+  "member_count": 5,
+  "member_preview": [
+    {
+      "member_id": "b27e75ea-6c53-4a92-be2b-3c106d480d7b",
+      "member_type": "agent",
+      "role": "CTRL · 调度者 / 队长"
+    },
+    {
+      "member_id": "214fd222-9237-4cc8-836a-c675293d20e0",
+      "member_type": "agent",
+      "role": "A · 方案设计"
+    },
+    {
+      "member_id": "325fc6c3-b3fb-4162-99da-54598de8c55a",
+      "member_type": "agent",
+      "role": "B · 只读审查 / 裁决核对"
+    }
+  ],
+  "name": "潮池",
+  "updated_at": "2026-12-12T09:07:13Z",
+  "workspace_id": "e21806fd-a3ef-47e6-baf4-6db3db1db2f8"
+}

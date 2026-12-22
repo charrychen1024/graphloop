@@ -1,0 +1,2 @@
+phase: AUDIT active: {"role": "auditor", "phase": "AUDIT", "thread": "audit-r1", "round": 1, "task": "audit", "task_id": "task_16c92976f9fe", "dispatch_id": "ctx_801d84bb703b", "status": "dispatched", "since": "2026-12-14T23:12:39+08:00"}
+artifacts: {"plan": "artifacts/gl_20261214T225723_077378/plan-v1.md", "findings_plan": "artifacts/gl_20261214T225723_077378/findings-plan-v1.json", "plan_verdict": "artifacts/gl_20261214T225723_077378/verdict-plan-v1.json", "impl": "artifacts/gl_20261214T225723_077378/impl-v1.json", "snapshot": "artifacts/gl_2

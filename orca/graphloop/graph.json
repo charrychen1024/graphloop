@@ -1,0 +1,211 @@
+{
+  "schema": "graphloop/graph/v1",
+  "name": "潮池 Graph Loop",
+  "version": "2.0.0",
+  "start": "PLAN_DRAFT",
+  "caps": {
+    "plan": 2,
+    "review": 2,
+    "fix": 3,
+    "verdict": 2,
+    "user": 2
+  },
+  "states": {
+    "PLAN_DRAFT": {
+      "label": "起草方案",
+      "owner": "planner",
+      "user": "新喀鸦正在起草方案",
+      "next_hint": "方案写完后进入只读复核",
+      "step": 1
+    },
+    "PLAN_REVIEW": {
+      "label": "方案复核",
+      "owner": "auditor",
+      "user": "指猴正在复核方案",
+      "next_hint": "无实质分歧进方案闸门，有分歧回方案者修订",
+      "step": 2
+    },
+    "PLAN_GATE": {
+      "label": "方案闸门",
+      "owner": "gatekeeper",
+      "user": "鲸头鹳正在裁决方案",
+      "next_hint": "签批后进入实施",
+      "step": 3
+    },
+    "IMPLEMENT": {
+      "label": "实施",
+      "owner": "builder",
+      "user": "园丁鸟正在实施",
+      "next_hint": "交付快照后进入只读审查",
+      "step": 4
+    },
+    "AUDIT": {
+      "label": "实现审查",
+      "owner": "auditor",
+      "user": "指猴正在审查实现",
+      "next_hint": "发现报告出来后进入结果闸门",
+      "step": 5
+    },
+    "RESULT_GATE": {
+      "label": "结果闸门",
+      "owner": "gatekeeper",
+      "user": "鲸头鹳正在裁决结果",
+      "next_hint": "签批后核对证据，打回则修复",
+      "step": 6
+    },
+    "VERDICT_CHECK": {
+      "label": "裁决核对",
+      "owner": "auditor",
+      "user": "指猴正在核对裁决证据",
+      "next_hint": "确认后闭环完成，冲突则回结果闸门",
+      "step": 7
+    },
+    "BLOCKED": {
+      "label": "等待你裁决",
+      "owner": "user",
+      "user": "需要你做一个决定",
+      "next_hint": "用 gl decide 选择继续、返工、改目标或终止",
+      "step": 8
+    },
+    "DONE": {
+      "label": "完成",
+      "owner": null,
+      "user": "闭环完成",
+      "next_hint": "查看产物、证据和未关闭风险",
+      "step": 9
+    },
+    "ABORTED": {
+      "label": "已终止",
+      "owner": null,
+      "user": "闭环已终止",
+      "next_hint": "可重新 start 一个闭环",
+      "step": 9
+    }
+  },
+  "transitions": [
+    {
+      "from": "PLAN_DRAFT",
+      "on": "plan_done",
+      "to": "PLAN_REVIEW",
+      "inc": "plan",
+      "artifact": "plan"
+    },
+    {
+      "from": "PLAN_REVIEW",
+      "on": "clean",
+      "to": "PLAN_GATE",
+      "artifact": "findings_plan"
+    },
+    {
+      "from": "PLAN_REVIEW",
+      "on": "disputed",
+      "to": "PLAN_DRAFT",
+      "inc": "review",
+      "artifact": "findings_plan"
+    },
+    {
+      "from": "PLAN_REVIEW",
+      "on": "review_cap",
+      "to": "PLAN_GATE",
+      "artifact": "findings_plan"
+    },
+    {
+      "from": "PLAN_GATE",
+      "on": "approve",
+      "to": "IMPLEMENT",
+      "artifact": "plan_verdict"
+    },
+    {
+      "from": "PLAN_GATE",
+      "on": "revise",
+      "to": "PLAN_DRAFT",
+      "artifact": "plan_verdict"
+    },
+    {
+      "from": "PLAN_GATE",
+      "on": "plan_cap",
+      "to": "BLOCKED",
+      "artifact": "plan_verdict"
+    },
+    {
+      "from": "PLAN_GATE",
+      "on": "escalate",
+      "to": "BLOCKED",
+      "artifact": "plan_verdict"
+    },
+    {
+      "from": "IMPLEMENT",
+      "on": "impl_done",
+      "to": "AUDIT",
+      "artifact": "impl"
+    },
+    {
+      "from": "AUDIT",
+      "on": "findings_done",
+      "to": "RESULT_GATE",
+      "artifact": "findings_impl"
+    },
+    {
+      "from": "RESULT_GATE",
+      "on": "approve",
+      "to": "VERDICT_CHECK",
+      "inc": "verdict",
+      "artifact": "result_verdict"
+    },
+    {
+      "from": "RESULT_GATE",
+      "on": "fix",
+      "to": "IMPLEMENT",
+      "inc": "fix",
+      "artifact": "result_verdict"
+    },
+    {
+      "from": "RESULT_GATE",
+      "on": "fix_cap",
+      "to": "BLOCKED",
+      "artifact": "result_verdict"
+    },
+    {
+      "from": "RESULT_GATE",
+      "on": "escalate",
+      "to": "BLOCKED",
+      "artifact": "result_verdict"
+    },
+    {
+      "from": "VERDICT_CHECK",
+      "on": "confirmed",
+      "to": "DONE",
+      "artifact": "verdict_check"
+    },
+    {
+      "from": "VERDICT_CHECK",
+      "on": "conflict",
+      "to": "RESULT_GATE",
+      "artifact": "verdict_check"
+    },
+    {
+      "from": "VERDICT_CHECK",
+      "on": "verdict_cap",
+      "to": "BLOCKED",
+      "artifact": "verdict_check"
+    }
+  ],
+  "user_options": {
+    "approve": {
+      "label": "接受当前结论，继续往下走",
+      "description": "方案被接受则进入实施；结果被接受则进入最终核对；核对冲突则直接完成。"
+    },
+    "revise": {
+      "label": "打回当前产物，再改一轮",
+      "description": "方案问题回方案者；实现问题回实施者；裁决证据问题回结果闸门。"
+    },
+    "change": {
+      "label": "改目标，重新开始方案",
+      "description": "保留已有产物作为历史，更新目标后从方案起草重新走。"
+    },
+    "abort": {
+      "label": "终止闭环",
+      "description": "停止所有 worker，保留状态、产物和日志供复盘。"
+    }
+  }
+}

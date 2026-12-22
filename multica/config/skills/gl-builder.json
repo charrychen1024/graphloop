@@ -1,0 +1,23 @@
+{
+  "config": {},
+  "created_at": "2026-12-12T08:37:17Z",
+  "created_by": "a610f9ce-b8eb-4629-964e-7fdf49a7fe3a",
+  "description": "园丁鸟的潮池 Graph Loop 协议卡，唯一实施与可复跑快照",
+  "id": "bd708c5a-8fb1-4e1e-b147-0eb387a59af8",
+  "name": "gl-builder",
+  "revision": 3,
+  "updated_at": "2026-12-12T09:07:09Z",
+  "visibility": "workspace",
+  "visible_to": [],
+  "workspace_id": "e21806fd-a3ef-47e6-baf4-6db3db1db2f8",
+  "content_file": "squad/skills/gl-builder/SKILL.md",
+  "files": [
+    {
+      "created_at": "2026-12-12T09:07:09Z",
+      "id": "3f51b5db-0280-4f3c-ba3e-aabe940749a2",
+      "path": "protocol.md",
+      "skill_id": "bd708c5a-8fb1-4e1e-b147-0eb387a59af8",
+      "updated_at": "2026-12-12T09:07:09Z"
+    }
+  ]
+}

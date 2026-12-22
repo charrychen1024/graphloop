@@ -1,0 +1,19 @@
+✔ chrome shows 21.00 default and updates live to 4.48 on white (2076.294125ms)
+✔ black on white is 21.00 and all four levels pass (0.475333ms)
+✔ gray 777 on white is 4.48 with AA normal FAIL and AA large PASS (0.09525ms)
+✔ identical colors are 1.00 and all levels fail (0.049375ms)
+✔ invalid hex returns null from parseHex and evaluate throws TypeError (0.622625ms)
+✔ short hex and mixed case are equivalent (0.35025ms)
+✔ ratio is symmetric and matches WCAG reference vectors (0.080334ms)
+✔ display rounding does not change threshold decisions (0.100875ms)
+✔ index.html contains two color inputs and a preview area (0.587084ms)
+✔ page loads local contrast.js only and makes no network requests (0.292084ms)
+✔ README documents how to open and verify the page (0.256041ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2130.18475

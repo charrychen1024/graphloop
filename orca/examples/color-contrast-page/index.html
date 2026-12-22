@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG 2.1 对比度检查</title>
+<style>
+  :root {
+    color-scheme: light;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f2f4f6;
+    color: #1d2733;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+  .panel {
+    width: min(560px, calc(100vw - 32px));
+    margin: 32px 0;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #d7dde3;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(29, 39, 51, 0.08);
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+  }
+  .hint {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #52606d;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .controls label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .controls input[type="color"] {
+    width: 56px;
+    height: 36px;
+    padding: 2px;
+    border: 1px solid #c3ccd5;
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+  }
+  .preview {
+    display: grid;
+    place-items: center;
+    min-height: 128px;
+    padding: 24px;
+    border: 1px solid #c3ccd5;
+    border-radius: 12px;
+    background: #000000;
+    color: #ffffff;
+    margin-bottom: 20px;
+  }
+  .preview p {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .ratio-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 12px 14px;
+    background: #f2f4f6;
+    border-radius: 10px;
+  }
+  .ratio-line .label {
+    font-size: 14px;
+    color: #52606d;
+  }
+  #ratio {
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+  }
+  .ratio-line .unit {
+    font-size: 14px;
+    color: #52606d;
+  }
+  .levels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .levels li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border: 1px solid #d7dde3;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .levels strong {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+  <main class="panel">
+    <h1>WCAG 2.1 对比度检查</h1>
+    <p class="hint">修改前景色或背景色，对比度与 AA/AAA 判定会实时更新。</p>
+
+    <section class="controls">
+      <label for="fg-color">前景色</label>
+      <input type="color" id="fg-color" value="#ffffff">
+      <label for="bg-color">背景色</label>
+      <input type="color" id="bg-color" value="#000000">
+    </section>
+
+    <section class="preview" id="preview">
+      <p id="preview-text">预览文字：黑底白字。</p>
+    </section>
+
+    <section class="result">
+      <p class="ratio-line"><span class="label">对比度</span> <strong id="ratio">21.00</strong><span class="unit">:1</span></p>
+      <ul class="levels">
+        <li><span>AA 普通文本（≥ 4.5）</span><strong id="aa-normal">PASS</strong></li>
+        <li><span>AA 大号文本（≥ 3）</span><strong id="aa-large">PASS</strong></li>
+        <li><span>AAA 普通文本（≥ 7）</span><strong id="aaa-normal">PASS</strong></li>
+        <li><span>AAA 大号文本（≥ 4.5）</span><strong id="aaa-large">PASS</strong></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="contrast.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var fgInput = document.getElementById("fg-color");
+      var bgInput = document.getElementById("bg-color");
+      var preview = document.getElementById("preview");
+      var previewText = document.getElementById("preview-text");
+      var ratioEl = document.getElementById("ratio");
+      var levelEls = {
+        aaNormal: document.getElementById("aa-normal"),
+        aaLarge: document.getElementById("aa-large"),
+        aaaNormal: document.getElementById("aaa-normal"),
+        aaaLarge: document.getElementById("aaa-large")
+      };
+
+      function levelText(passed) {
+        return passed ? "PASS" : "FAIL";
+      }
+
+      function render() {
+        var result;
+        try {
+          result = window.Contrast.evaluate(fgInput.value, bgInput.value);
+        } catch (error) {
+          return;
+        }
+        ratioEl.textContent = result.ratio.toFixed(2);
+        levelEls.aaNormal.textContent = levelText(result.aaNormal);
+        levelEls.aaLarge.textContent = levelText(result.aaLarge);
+        levelEls.aaaNormal.textContent = levelText(result.aaaNormal);
+        levelEls.aaaLarge.textContent = levelText(result.aaaLarge);
+        preview.style.backgroundColor = bgInput.value;
+        previewText.style.color = fgInput.value;
+      }
+
+      fgInput.addEventListener("input", render);
+      bgInput.addEventListener("input", render);
+      fgInput.addEventListener("change", render);
+      bgInput.addEventListener("change", render);
+      render();
+    })();
+  </script>
+</body>
+</html>

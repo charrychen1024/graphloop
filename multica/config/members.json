@@ -1,0 +1,42 @@
+[
+  {
+    "created_at": "2026-12-12T08:34:50Z",
+    "id": "84c09d10-be2d-469d-a2d2-109393e116a5",
+    "member_id": "b27e75ea-6c53-4a92-be2b-3c106d480d7b",
+    "member_type": "agent",
+    "role": "CTRL · 调度者 / 队长",
+    "squad_id": "281a1752-25a7-4ab6-8280-7cd1f70250d7"
+  },
+  {
+    "created_at": "2026-12-12T08:37:11Z",
+    "id": "4607f33f-5585-48da-aed9-70998cfcc842",
+    "member_id": "214fd222-9237-4cc8-836a-c675293d20e0",
+    "member_type": "agent",
+    "role": "A · 方案设计",
+    "squad_id": "281a1752-25a7-4ab6-8280-7cd1f70250d7"
+  },
+  {
+    "created_at": "2026-12-12T08:37:12Z",
+    "id": "382df26d-4c98-4e84-a664-dbb10ce91690",
+    "member_id": "325fc6c3-b3fb-4162-99da-54598de8c55a",
+    "member_type": "agent",
+    "role": "B · 只读审查 / 裁决核对",
+    "squad_id": "281a1752-25a7-4ab6-8280-7cd1f70250d7"
+  },
+  {
+    "created_at": "2026-12-12T08:37:12Z",
+    "id": "77432609-e965-44f2-81fc-074f8b4f347b",
+    "member_id": "c8e8eb52-258f-4742-97d9-a52618559d02",
+    "member_type": "agent",
+    "role": "C · 唯一闸门 / 签批裁决",
+    "squad_id": "281a1752-25a7-4ab6-8280-7cd1f70250d7"
+  },
+  {
+    "created_at": "2026-12-12T08:37:13Z",
+    "id": "76912e65-a465-4bce-bc9e-1a1dfea7f554",
+    "member_id": "6e89d3c1-1a54-40b1-831a-e3f005bd123c",
+    "member_type": "agent",
+    "role": "D · 唯一实施 / 快照证据",
+    "squad_id": "281a1752-25a7-4ab6-8280-7cd1f70250d7"
+  }
+]

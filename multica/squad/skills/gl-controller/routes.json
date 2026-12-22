@@ -1,0 +1,23 @@
+{
+  "limits": {"plan": 2, "dispute": 2, "fix": 3, "verdict": 2},
+  "roles": {
+    "plan_draft": "A",
+    "plan_review": "B",
+    "gate_plan": "C",
+    "implement": "D",
+    "audit": "B",
+    "gate_result": "C",
+    "verdict_check": "B",
+    "plan_change": "C"
+  },
+  "edges": {
+    "plan_draft": {"review": ["plan_review"]},
+    "plan_review": {"gate": ["gate_plan"], "revise": ["plan_draft", "plan", "gate_plan"]},
+    "gate_plan": {"implement": ["implement"], "revise": ["plan_draft", "plan"], "ask_human": ["blocked"]},
+    "implement": {"audit": ["audit"], "rule_plan_change": ["plan_change"], "blocked": ["blocked"]},
+    "audit": {"gate": ["gate_result"], "blocked": ["blocked"]},
+    "gate_result": {"accept": ["verdict_check"], "fix": ["verdict_check"], "revise": ["audit", "dispute"], "ask_human": ["blocked"]},
+    "verdict_check": {"accept": ["done"], "fix": ["implement", "fix"], "dispute": ["gate_result", "dispute"]},
+    "plan_change": {"revise": ["plan_draft", "plan"], "continue": ["implement", "dispute"], "ask_human": ["blocked"]}
+  }
+}

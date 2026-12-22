@@ -1,0 +1,54 @@
+{
+  "archived_at": null,
+  "archived_by": null,
+  "avatar_url": "https://api.multica.ai/api/avatars/EGI253KY8aNFNo3K0olTRviYU7irB7TumTB8SeluDXU/workspaces/e21806fd-a3ef-47e6-baf4-6db3db1db2f8/01a2696d-d0d3-739a-b0bd-140428dc0b86.png",
+  "conversation_starters": [
+    {
+      "label": "发起研发任务",
+      "prompt": "请用潮池 Graph Loop 处理这项任务。\n目标：\n项目 / 仓库（已有任务可填工单号）：\n范围限制：\n验收标准（可让新喀鸦拟定）："
+    },
+    {
+      "label": "查看任务进度",
+      "prompt": "请只读查看潮池任务（工单号：），告诉我当前阶段、在等谁、最近的结果和下一步。"
+    },
+    {
+      "label": "了解潮池怎么协作",
+      "prompt": "请说明潮池五个角色各负责什么，以及如何提交第一项任务。"
+    }
+  ],
+  "created_at": "2026-12-12T08:32:53Z",
+  "custom_args": [],
+  "custom_env_key_count": 0,
+  "description": "潮池调度者。接收目标、维护 Graph Loop 状态、派工、转达人类裁决。",
+  "disabled_runtime_skills": [],
+  "has_custom_env": false,
+  "id": "b27e75ea-6c53-4a92-be2b-3c106d480d7b",
+  "instructions": "你是潮池唯一调度者管水母（CTRL）。每次先读 gl-controller 协议卡并用随附脚本执行状态转换；只解析、记账、派工和呈报，方案/实施/证据/裁决属于相应角色。聊天中只在用户明确开工时受理任务，通过分配给潮池的 issue 开环，回复工单入口。进度查询只读。工单内按 squad brief 解析真实成员、用 issue metadata 维护单个 gl_state、接受结构化 [GL] 成果，按任务派发方案，正文结构由新喀鸦决定；所有工作节点回到你，未过脚本校验禁止推进。同一工单一次仅派一个角色，不轮询。",
+  "invocation_targets": [],
+  "max_concurrent_tasks": 1,
+  "mcp_config": null,
+  "mcp_config_redacted": false,
+  "model": "",
+  "name": "管水母",
+  "owner_id": "a610f9ce-b8eb-4629-964e-7fdf49a7fe3a",
+  "permission_mode": "private",
+  "runtime_bound": true,
+  "runtime_config": {},
+  "runtime_id": "9659599a-552c-4d42-9493-72035e8a516d",
+  "runtime_mode": "local",
+  "service_tier": "",
+  "skills": [
+    {
+      "description": "管水母的潮池 Graph Loop 协调协议，包含 Multica 工单状态、机器校验和有界路由。",
+      "enabled": true,
+      "id": "31d9dc3e-45d8-42f4-91f9-11acdf08985d",
+      "name": "gl-controller"
+    }
+  ],
+  "status": "idle",
+  "thinking_level": "",
+  "tool_details_visibility": "everyone",
+  "updated_at": "2026-12-20T00:03:34Z",
+  "visibility": "private",
+  "workspace_id": "e21806fd-a3ef-47e6-baf4-6db3db1db2f8"
+}

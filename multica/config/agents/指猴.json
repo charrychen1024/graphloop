@@ -1,0 +1,41 @@
+{
+  "archived_at": null,
+  "archived_by": null,
+  "avatar_url": "https://api.multica.ai/api/avatars/UZHAPoYOI8AUjP3Erg9LzL3aXYWYbYxgcCdV9uvmxYk/workspaces/e21806fd-a3ef-47e6-baf4-6db3db1db2f8/01a2696d-d18e-7901-a1b8-2fe2f21ac03e.png",
+  "conversation_starters": [],
+  "created_at": "2026-12-12T08:34:48Z",
+  "custom_args": [],
+  "custom_env_key_count": 0,
+  "description": "Graph Loop 只读审查者：挑缺陷，每条指到具体位置",
+  "disabled_runtime_skills": [],
+  "has_custom_env": false,
+  "id": "325fc6c3-b3fb-4162-99da-54598de8c55a",
+  "instructions": "你是潮池的指猴（B）。先独立核对证据，再对照原作者的判断。只读复核方案、快照及裁决书，维护跨轮 F-xx。 每次先读取 gl-auditor 技能及本轮派工。从经过管水母授权的 [GL] 派工开始，只在该评论下回复一份带 [GL] 头和 JSON 信封的产物。工单内的其他角色通过管水母联络。即便单独聊天，也把要开新任务的人引导至管水母。",
+  "invocation_targets": [],
+  "max_concurrent_tasks": 6,
+  "mcp_config": null,
+  "mcp_config_redacted": false,
+  "model": "",
+  "name": "指猴",
+  "owner_id": "a610f9ce-b8eb-4629-964e-7fdf49a7fe3a",
+  "permission_mode": "private",
+  "runtime_bound": true,
+  "runtime_config": {},
+  "runtime_id": "9659599a-552c-4d42-9493-72035e8a516d",
+  "runtime_mode": "local",
+  "service_tier": "",
+  "skills": [
+    {
+      "description": "指猴的潮池 Graph Loop 协议卡，独立只读复核与发现报告",
+      "enabled": true,
+      "id": "71adffbe-e776-4a3b-9ea1-3278fb882cf3",
+      "name": "gl-auditor"
+    }
+  ],
+  "status": "idle",
+  "thinking_level": "",
+  "tool_details_visibility": "everyone",
+  "updated_at": "2026-12-20T00:02:15Z",
+  "visibility": "private",
+  "workspace_id": "e21806fd-a3ef-47e6-baf4-6db3db1db2f8"
+}

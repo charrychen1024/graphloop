@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "graphloop/findings/v1",
+  "title": "Graph Loop findings report",
+  "type": "object",
+  "required": ["target", "conclusion", "findings"],
+  "properties": {
+    "target": {
+      "type": "string"
+    },
+    "conclusion": {
+      "enum": ["no_changes", "findings"]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "claim", "evidence"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": ["blocking", "major", "minor"]
+          },
+          "claim": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 8
+          },
+          "suggested_fix": {
+            "type": "string"
+          },
+          "status": {
+            "enum": ["open", "closed", "wontfix"]
+          }
+        }
+      }
+    }
+  }
+}

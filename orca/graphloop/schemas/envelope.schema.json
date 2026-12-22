@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "graphloop/envelope/v1",
+  "title": "Graph Loop message envelope",
+  "type": "object",
+  "required": ["kind", "from", "phase", "round"],
+  "properties": {
+    "kind": {
+      "enum": ["ready", "plan_done", "findings_done", "verdict", "impl_done", "verdict_check", "question", "escalation"]
+    },
+    "from": {
+      "enum": ["planner", "auditor", "gatekeeper", "builder"]
+    },
+    "phase": {
+      "enum": ["PLAN_DRAFT", "PLAN_REVIEW", "PLAN_GATE", "IMPLEMENT", "AUDIT", "RESULT_GATE", "VERDICT_CHECK"]
+    },
+    "round": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "thread": {
+      "type": "string"
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["kind", "path"],
+      "properties": {
+        "kind": {
+          "enum": ["plan", "findings", "verdict", "impl", "verdict_check"]
+        },
+        "version": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "extra": {
+          "type": "string"
+        }
+      }
+    },
+    "decision": {
+      "enum": ["approve", "revise", "fix", "escalate", "confirmed", "conflict"]
+    },
+    "blocking": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  }
+}
